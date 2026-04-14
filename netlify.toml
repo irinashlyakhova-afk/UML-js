@@ -1,0 +1,8 @@
+[build]
+  publish = "public"
+  functions = "netlify/functions"
+
+[[redirects]]
+  from = "/api/generate-uml"
+  to = "/.netlify/functions/generate-uml"
+  status = 200

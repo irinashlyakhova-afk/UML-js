@@ -1,16 +1,28 @@
-# Простое Flask-приложение (Текст в UML)
+# Текст в UML на JavaScript (Netlify)
 
-## Запуск
+Проект переведен на JavaScript для деплоя в Netlify:
+- статический фронтенд: `public/`
+- serverless API: `netlify/functions/generate-uml.js`
 
-1. Создай виртуальное окружение:
-   `python -m venv .venv`
-2. Активируй его:
-   - PowerShell: `.venv\Scripts\Activate.ps1`
-3. Установи зависимости:
-   `pip install -r requirements.txt`
-4. Установи API-ключ Gemini (PowerShell):
-   `$env:GEMINI_API_KEY="your_api_key_here"`
-5. Запусти приложение:
-   `python app.py`
+## Локальный запуск
 
-Открой в браузере: `http://127.0.0.1:5000/`
+1. Установи зависимости:
+   `npm install`
+2. Задай переменные окружения (PowerShell):
+   - `$env:GEMINI_API_KEY="your_api_key_here"`
+   - `$env:ACCESS_CODE="your_access_code_here"`
+3. Запусти локальный Netlify dev-сервер:
+   `npm start`
+
+Открой в браузере: `http://localhost:8888/`
+
+## Деплой в Netlify
+
+1. Подключи репозиторий в Netlify.
+2. Убедись, что используется `netlify.toml` из проекта:
+   - Publish directory: `public`
+   - Functions directory: `netlify/functions`
+3. Добавь переменные окружения в Netlify Site settings:
+   - `GEMINI_API_KEY`
+   - `ACCESS_CODE`
+4. Запусти деплой.

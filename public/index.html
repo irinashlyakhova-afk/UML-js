@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Текст в UML</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/plantuml-encoder@1.4.0/dist/plantuml-encoder.min.js"></script>
+</head>
+<body>
+  <main class="container">
+    <h1>Текст в UML (Gemini)</h1>
+    <p class="subtitle">Опиши диаграмму словами и получи готовый PlantUML-код.</p>
+
+    <form id="umlForm" class="card">
+      <label for="access_code">Код доступа</label>
+      <input
+        id="access_code"
+        name="access_code"
+        type="password"
+        placeholder="Введите код доступа"
+        required
+      >
+
+      <label for="description">Описание диаграммы</label>
+      <textarea
+        id="description"
+        name="description"
+        rows="10"
+        placeholder="Например: есть классы Пользователь, Заказ и Товар..."
+        required
+      ></textarea>
+      <button type="submit" id="submitBtn">Сгенерировать UML</button>
+    </form>
+
+    <section class="card error hidden" id="errorBox"></section>
+
+    <section class="card">
+      <h2>Код UML</h2>
+      <textarea
+        id="umlCode"
+        rows="12"
+        placeholder="@startuml&#10;Алиса -> Боб: Привет&#10;@enduml"
+      ></textarea>
+
+      <div class="actions">
+        <button type="button" id="copyBtn">Копировать</button>
+        <button type="button" id="renderBtn">Обновить визуализацию</button>
+      </div>
+      <p id="copyStatus" class="status"></p>
+    </section>
+
+    <section class="card">
+      <h2>Визуализация (PlantUML)</h2>
+      <div class="preview-wrap">
+        <img id="umlPreview" alt="Предпросмотр UML-диаграммы">
+        <p id="previewHint" class="preview-hint">
+          Сгенерируй UML и нажми "Обновить визуализацию".
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
